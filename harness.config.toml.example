@@ -1,0 +1,50 @@
+# autoresearch-web harness config — copy to harness.config.toml and edit.
+# Once set up, this file is FROZEN: the agent must not modify it during the
+# experiment loop. It defines the measurement protocol.
+
+[site]
+# Path to the site repo, relative to this config file. Use "." if the harness
+# lives inside the site repo, or "../my-site" if it lives alongside.
+site_path = "."
+
+# Build + preview commands. The harness runs `build_cmd` synchronously, then
+# launches `serve_cmd` in the background and polls `serve_port` until open.
+# Preview must serve the production build (NOT a dev server with HMR).
+build_cmd = "npm run build"
+serve_cmd = "npm run preview -- --port 4173 --strictPort"
+serve_port = 4173
+
+# URLs Lighthouse measures. Add routes you care about most; the agent gets
+# optimization pressure on whichever pages are listed here.
+urls = [
+    "http://localhost:4173/",
+    # "http://localhost:4173/other-route",
+]
+
+[measure]
+# Lighthouse runs per experiment. Median is used for stability.
+# Lighthouse has ~1-2 point variance; N=3 balances signal vs. wall time.
+n_runs = 3
+
+# Hard cap per experiment (seconds). Mirrors autoresearch's 10-min kill rule.
+timeout_sec = 600
+
+# Path to the frozen Lighthouse config (relative to this file).
+lighthouse_config = "lighthouse.config.cjs"
+
+[database]
+# Options: "supabase", "postgres", "none". Set "none" to skip all DB work.
+kind = "none"
+
+# For "supabase": prefer the official Supabase MCP server. If false, the
+# harness falls back to db_introspect.py using credentials from .env.
+use_mcp = true
+
+# Production project ref / identifier. The harness refuses to apply any
+# migration against this value — safety rail against accidentally writing
+# to prod. For Supabase this is the 20-char project ref (e.g. "abcdxyz...").
+prod_project_ref = ""
+
+# Shadow/branch project ref for autonomous migration experiments. If empty,
+# all DB suggestions are queued as status=pending_migration for a human.
+shadow_project_ref = ""

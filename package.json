@@ -1,0 +1,16 @@
+{
+  "name": "autoresearch-web",
+  "version": "0.1.0",
+  "private": false,
+  "description": "Self-improving research loop for website performance — Lighthouse-driven, git-based iteration. Port of karpathy/autoresearch.",
+  "license": "MIT",
+  "author": "Jatin Dangi",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/jatindangi1206/autoresearch-web.git"
+  },
+  "devDependencies": {
+    "lighthouse": "^12.2.1",
+    "http-server": "^14.1.1"
+  }
+}

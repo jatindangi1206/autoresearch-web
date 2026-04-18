@@ -1,0 +1,10 @@
+node_modules/
+results.tsv
+run.log
+_lh_run.json
+db_profile.md
+harness.config.toml
+.env
+__pycache__/
+*.pyc
+.DS_Store
